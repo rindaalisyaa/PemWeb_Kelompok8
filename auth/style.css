@@ -1,4 +1,4 @@
-/* style.css */
+
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: #f0f2f5;
@@ -44,6 +44,24 @@ input {
 input:focus {
     border-color: #007bff;
     outline: none;
+}
+
+.gender-options {
+    display: flex;
+    gap: 15px;
+    margin-top: 5px;
+    align-items: center; 
+}
+
+.gender-options label {
+    font-weight: normal;
+    cursor: pointer;
+    margin-bottom: 0;
+}
+
+.gender-options input[type="radio"] {
+    width: auto;
+    cursor: pointer;
 }
 
 button {

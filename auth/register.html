@@ -15,15 +15,31 @@
         <label for="regName">Nama Lengkap</label>
         <input type="text" id="regName" placeholder="Hanya huruf dan spasi">
     </div>
-    
+
+    <div class="form-group">
+        <label for="regEmail">Email</label>
+        <input type="email" id="regEmail" placeholder="Masukkan email">
+    </div>
+
+    <div class="form-group">
+        <label>Jenis Kelamin</label>
+        <div class="gender-options">
+            <input type="radio" id="laki-laki" name="gender" value="Laki-laki">
+            <label for="laki-laki">Laki-laki</label>
+            
+            <input type="radio" id="perempuan" name="gender" value="Perempuan">
+            <label for="perempuan">Perempuan</label>
+        </div>
+    </div>
+
     <div class="form-group">
         <label for="regPassword">Password</label>
         <input type="password" id="regPassword" placeholder="Buat password">
     </div>
     
     <div class="form-group">
-        <label for="regConfirmPassword">Konfirmasi Password</label>
-        <input type="password" id="regConfirmPassword" placeholder="Ulangi password">
+        <label for="regKonfirmasiPassword">Konfirmasi Password</label>
+        <input type="password" id="regKonfirmasiPassword" placeholder="Ulangi password">
     </div>
     
     <button onclick="register()">Daftar</button>
@@ -36,10 +52,12 @@
 <script>
     function register() {
         const nameInput = document.getElementById('regName').value.trim();
+        const emailInput = document.getElementById('regEmail').value.trim();
+        const genderInput = document.querySelector('input[name="gender"]:checked');
         const passwordInput = document.getElementById('regPassword').value;
         const confirmInput = document.getElementById('regKonfirmasiPassword').value;
 
-        if (nameInput === "" || passwordInput === "" || confirmInput === "") {
+        if (nameInput === "" || emailInput === "" || genderInput === "" || passwordInput === "" || !confirmInput) {
             alert("Error: Semua kolom harus diisi!");
             return;
         }
@@ -47,6 +65,12 @@
         const nameRegex = /^[a-zA-Z\s]+$/;
         if (!nameRegex.test(nameInput)) {
             alert("Nama hanya bisa berisi huruf dan spasi!");
+            return;
+        }
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(emailInput)) {
+            alert("Format email tidak valid!");
             return;
         }
 
@@ -64,6 +88,8 @@
         // simpan data ke localstorage <--- biar tidak lupa (jan di hapus)
         const userData = {
             name: nameInput,
+            email: emailInput,
+            gender: genderInput,
             password: passwordInput
         };
 
